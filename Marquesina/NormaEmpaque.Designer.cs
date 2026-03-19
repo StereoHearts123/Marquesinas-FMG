@@ -49,27 +49,31 @@
             this.panel1.Controls.Add(this.btnMinimizar);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1200, 81);
+            this.panel1.Size = new System.Drawing.Size(1600, 100);
             this.panel1.TabIndex = 16;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft YaHei UI", 50.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(12, -1);
+            this.label1.Location = new System.Drawing.Point(16, -1);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(683, 90);
+            this.label1.Size = new System.Drawing.Size(854, 112);
             this.label1.TabIndex = 15;
             this.label1.Text = "HOJA DE TRABAJO";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // btnCerrar
             // 
             this.btnCerrar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCerrar.Image = ((System.Drawing.Image)(resources.GetObject("btnCerrar.Image")));
-            this.btnCerrar.Location = new System.Drawing.Point(1178, 3);
+            this.btnCerrar.Location = new System.Drawing.Point(1571, 4);
+            this.btnCerrar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnCerrar.Name = "btnCerrar";
-            this.btnCerrar.Size = new System.Drawing.Size(15, 15);
+            this.btnCerrar.Size = new System.Drawing.Size(20, 18);
             this.btnCerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.btnCerrar.TabIndex = 2;
             this.btnCerrar.TabStop = false;
@@ -79,9 +83,10 @@
             // 
             this.btnMinimizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnMinimizar.Image = ((System.Drawing.Image)(resources.GetObject("btnMinimizar.Image")));
-            this.btnMinimizar.Location = new System.Drawing.Point(1157, 3);
+            this.btnMinimizar.Location = new System.Drawing.Point(1543, 4);
+            this.btnMinimizar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnMinimizar.Name = "btnMinimizar";
-            this.btnMinimizar.Size = new System.Drawing.Size(15, 15);
+            this.btnMinimizar.Size = new System.Drawing.Size(20, 18);
             this.btnMinimizar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.btnMinimizar.TabIndex = 14;
             this.btnMinimizar.TabStop = false;
@@ -98,22 +103,24 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pctNorma.Image = global::Marquesina.Properties.Resources.cargando;
-            this.pctNorma.Location = new System.Drawing.Point(0, 77);
+            this.pctNorma.Location = new System.Drawing.Point(0, 95);
+            this.pctNorma.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pctNorma.Name = "pctNorma";
-            this.pctNorma.Size = new System.Drawing.Size(1200, 669);
+            this.pctNorma.Size = new System.Drawing.Size(1600, 823);
             this.pctNorma.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pctNorma.TabIndex = 17;
             this.pctNorma.TabStop = false;
             // 
             // NormaEmpaque
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
-            this.ClientSize = new System.Drawing.Size(1200, 749);
+            this.ClientSize = new System.Drawing.Size(1600, 922);
             this.Controls.Add(this.pctNorma);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "NormaEmpaque";
             this.Text = "HOJA DE TRABAJO";
             this.Load += new System.EventHandler(this.NormaEmpaque_Load);

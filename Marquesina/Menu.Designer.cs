@@ -79,17 +79,20 @@
             this.panel1.Controls.Add(this.pictureBox3);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
             this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(250, 575);
+            this.panel1.Size = new System.Drawing.Size(333, 708);
             this.panel1.TabIndex = 0;
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
             // label3
             // 
             this.label3.AutoSize = true;
             this.label3.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.label3.Location = new System.Drawing.Point(70, 402);
+            this.label3.Location = new System.Drawing.Point(93, 495);
+            this.label3.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(125, 13);
+            this.label3.Size = new System.Drawing.Size(146, 16);
             this.label3.TabIndex = 11;
             this.label3.Text = "Irene Araujo 16/10/2025";
             // 
@@ -99,18 +102,20 @@
             this.label4.BackColor = System.Drawing.Color.Transparent;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.Color.White;
-            this.label4.Location = new System.Drawing.Point(41, 373);
+            this.label4.Location = new System.Drawing.Point(55, 459);
+            this.label4.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(199, 29);
+            this.label4.Size = new System.Drawing.Size(252, 36);
             this.label4.TabIndex = 10;
             this.label4.Text = "PLANTA RAMOS";
             // 
             // pictureBox3
             // 
             this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
-            this.pictureBox3.Location = new System.Drawing.Point(28, 136);
+            this.pictureBox3.Location = new System.Drawing.Point(37, 167);
+            this.pictureBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(194, 234);
+            this.pictureBox3.Size = new System.Drawing.Size(259, 288);
             this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox3.TabIndex = 4;
             this.pictureBox3.TabStop = false;
@@ -121,18 +126,20 @@
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(425, 7);
+            this.label1.Location = new System.Drawing.Point(567, 9);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(209, 33);
+            this.label1.Size = new System.Drawing.Size(268, 42);
             this.label1.TabIndex = 11;
             this.label1.Text = "MARQUESINA";
             // 
             // btnCerrar
             // 
             this.btnCerrar.Image = ((System.Drawing.Image)(resources.GetObject("btnCerrar.Image")));
-            this.btnCerrar.Location = new System.Drawing.Point(755, 3);
+            this.btnCerrar.Location = new System.Drawing.Point(1007, 4);
+            this.btnCerrar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnCerrar.Name = "btnCerrar";
-            this.btnCerrar.Size = new System.Drawing.Size(15, 15);
+            this.btnCerrar.Size = new System.Drawing.Size(20, 18);
             this.btnCerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.btnCerrar.TabIndex = 12;
             this.btnCerrar.TabStop = false;
@@ -141,9 +148,10 @@
             // btnMinimizar
             // 
             this.btnMinimizar.Image = ((System.Drawing.Image)(resources.GetObject("btnMinimizar.Image")));
-            this.btnMinimizar.Location = new System.Drawing.Point(735, 4);
+            this.btnMinimizar.Location = new System.Drawing.Point(980, 5);
+            this.btnMinimizar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnMinimizar.Name = "btnMinimizar";
-            this.btnMinimizar.Size = new System.Drawing.Size(15, 15);
+            this.btnMinimizar.Size = new System.Drawing.Size(20, 18);
             this.btnMinimizar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.btnMinimizar.TabIndex = 13;
             this.btnMinimizar.TabStop = false;
@@ -157,8 +165,9 @@
             this.btnInstruccion.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnInstruccion.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.btnInstruccion.Location = new System.Drawing.Point(0, 0);
+            this.btnInstruccion.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnInstruccion.Name = "btnInstruccion";
-            this.btnInstruccion.Size = new System.Drawing.Size(280, 32);
+            this.btnInstruccion.Size = new System.Drawing.Size(373, 39);
             this.btnInstruccion.TabIndex = 14;
             this.btnInstruccion.Text = "Instruccion de Inspeccion";
             this.btnInstruccion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -172,8 +181,9 @@
             this.btnNorma.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnNorma.ForeColor = System.Drawing.SystemColors.ControlLightLight;
             this.btnNorma.Location = new System.Drawing.Point(0, 0);
+            this.btnNorma.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnNorma.Name = "btnNorma";
-            this.btnNorma.Size = new System.Drawing.Size(280, 32);
+            this.btnNorma.Size = new System.Drawing.Size(373, 39);
             this.btnNorma.TabIndex = 15;
             this.btnNorma.Text = "Hoja de trabajo";
             this.btnNorma.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -186,9 +196,10 @@
             this.btnAyuda.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAyuda.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAyuda.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnAyuda.Location = new System.Drawing.Point(-2, 0);
+            this.btnAyuda.Location = new System.Drawing.Point(-3, 0);
+            this.btnAyuda.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnAyuda.Name = "btnAyuda";
-            this.btnAyuda.Size = new System.Drawing.Size(280, 32);
+            this.btnAyuda.Size = new System.Drawing.Size(373, 39);
             this.btnAyuda.TabIndex = 16;
             this.btnAyuda.Text = "Hoja de parametros";
             this.btnAyuda.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -201,9 +212,10 @@
             this.btnAlertaAC.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnAlertaAC.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAlertaAC.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnAlertaAC.Location = new System.Drawing.Point(-2, 0);
+            this.btnAlertaAC.Location = new System.Drawing.Point(-3, 0);
+            this.btnAlertaAC.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnAlertaAC.Name = "btnAlertaAC";
-            this.btnAlertaAC.Size = new System.Drawing.Size(280, 32);
+            this.btnAlertaAC.Size = new System.Drawing.Size(373, 39);
             this.btnAlertaAC.TabIndex = 17;
             this.btnAlertaAC.Text = "Alerta de Calidad";
             this.btnAlertaAC.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -212,9 +224,10 @@
             // pctDisplay3
             // 
             this.pctDisplay3.Image = ((System.Drawing.Image)(resources.GetObject("pctDisplay3.Image")));
-            this.pctDisplay3.Location = new System.Drawing.Point(325, 19);
+            this.pctDisplay3.Location = new System.Drawing.Point(433, 23);
+            this.pctDisplay3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pctDisplay3.Name = "pctDisplay3";
-            this.pctDisplay3.Size = new System.Drawing.Size(165, 84);
+            this.pctDisplay3.Size = new System.Drawing.Size(220, 103);
             this.pctDisplay3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pctDisplay3.TabIndex = 21;
             this.pctDisplay3.TabStop = false;
@@ -226,9 +239,10 @@
             this.btnMostrar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMostrar.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnMostrar.ForeColor = System.Drawing.SystemColors.ControlLightLight;
-            this.btnMostrar.Location = new System.Drawing.Point(466, 531);
+            this.btnMostrar.Location = new System.Drawing.Point(621, 654);
+            this.btnMostrar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnMostrar.Name = "btnMostrar";
-            this.btnMostrar.Size = new System.Drawing.Size(110, 32);
+            this.btnMostrar.Size = new System.Drawing.Size(147, 39);
             this.btnMostrar.TabIndex = 35;
             this.btnMostrar.Text = "MOSTRAR";
             this.btnMostrar.UseVisualStyleBackColor = false;
@@ -241,9 +255,11 @@
             this.groupBox1.Controls.Add(this.pctDisplay3);
             this.groupBox1.Controls.Add(this.btnInstruccion);
             this.groupBox1.FlatStyle = System.Windows.Forms.FlatStyle.System;
-            this.groupBox1.Location = new System.Drawing.Point(247, 48);
+            this.groupBox1.Location = new System.Drawing.Point(329, 59);
+            this.groupBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(509, 111);
+            this.groupBox1.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox1.Size = new System.Drawing.Size(679, 137);
             this.groupBox1.TabIndex = 36;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "groupBox1";
@@ -251,14 +267,15 @@
             // nudInst
             // 
             this.nudInst.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.nudInst.Location = new System.Drawing.Point(451, 72);
+            this.nudInst.Location = new System.Drawing.Point(601, 89);
+            this.nudInst.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.nudInst.Maximum = new decimal(new int[] {
             5,
             0,
             0,
             0});
             this.nudInst.Name = "nudInst";
-            this.nudInst.Size = new System.Drawing.Size(38, 31);
+            this.nudInst.Size = new System.Drawing.Size(51, 37);
             this.nudInst.TabIndex = 40;
             // 
             // groupBox2
@@ -267,9 +284,11 @@
             this.groupBox2.Controls.Add(this.nudNorma);
             this.groupBox2.Controls.Add(this.pictureBox5);
             this.groupBox2.Controls.Add(this.btnNorma);
-            this.groupBox2.Location = new System.Drawing.Point(247, 168);
+            this.groupBox2.Location = new System.Drawing.Point(329, 207);
+            this.groupBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(509, 111);
+            this.groupBox2.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox2.Size = new System.Drawing.Size(679, 137);
             this.groupBox2.TabIndex = 38;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "groupBox2";
@@ -277,14 +296,15 @@
             // nudNorma
             // 
             this.nudNorma.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold);
-            this.nudNorma.Location = new System.Drawing.Point(451, 71);
+            this.nudNorma.Location = new System.Drawing.Point(601, 87);
+            this.nudNorma.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.nudNorma.Maximum = new decimal(new int[] {
             5,
             0,
             0,
             0});
             this.nudNorma.Name = "nudNorma";
-            this.nudNorma.Size = new System.Drawing.Size(38, 31);
+            this.nudNorma.Size = new System.Drawing.Size(51, 37);
             this.nudNorma.TabIndex = 41;
             this.nudNorma.Value = new decimal(new int[] {
             1,
@@ -295,9 +315,10 @@
             // pictureBox5
             // 
             this.pictureBox5.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox5.Image")));
-            this.pictureBox5.Location = new System.Drawing.Point(325, 19);
+            this.pictureBox5.Location = new System.Drawing.Point(433, 23);
+            this.pictureBox5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox5.Name = "pictureBox5";
-            this.pictureBox5.Size = new System.Drawing.Size(165, 84);
+            this.pictureBox5.Size = new System.Drawing.Size(220, 103);
             this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox5.TabIndex = 21;
             this.pictureBox5.TabStop = false;
@@ -308,9 +329,11 @@
             this.groupBox3.Controls.Add(this.nudDefecto);
             this.groupBox3.Controls.Add(this.pictureBox1);
             this.groupBox3.Controls.Add(this.btnAyuda);
-            this.groupBox3.Location = new System.Drawing.Point(249, 289);
+            this.groupBox3.Location = new System.Drawing.Point(332, 356);
+            this.groupBox3.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox3.Name = "groupBox3";
-            this.groupBox3.Size = new System.Drawing.Size(509, 111);
+            this.groupBox3.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox3.Size = new System.Drawing.Size(679, 137);
             this.groupBox3.TabIndex = 38;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "groupBox3";
@@ -318,14 +341,15 @@
             // nudDefecto
             // 
             this.nudDefecto.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold);
-            this.nudDefecto.Location = new System.Drawing.Point(449, 72);
+            this.nudDefecto.Location = new System.Drawing.Point(599, 89);
+            this.nudDefecto.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.nudDefecto.Maximum = new decimal(new int[] {
             5,
             0,
             0,
             0});
             this.nudDefecto.Name = "nudDefecto";
-            this.nudDefecto.Size = new System.Drawing.Size(38, 31);
+            this.nudDefecto.Size = new System.Drawing.Size(51, 37);
             this.nudDefecto.TabIndex = 42;
             this.nudDefecto.Value = new decimal(new int[] {
             2,
@@ -336,9 +360,10 @@
             // pictureBox1
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(325, 19);
+            this.pictureBox1.Location = new System.Drawing.Point(433, 23);
+            this.pictureBox1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(165, 84);
+            this.pictureBox1.Size = new System.Drawing.Size(220, 103);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox1.TabIndex = 21;
             this.pictureBox1.TabStop = false;
@@ -349,9 +374,11 @@
             this.groupBox4.Controls.Add(this.nudAlerta);
             this.groupBox4.Controls.Add(this.pictureBox2);
             this.groupBox4.Controls.Add(this.btnAlertaAC);
-            this.groupBox4.Location = new System.Drawing.Point(249, 411);
+            this.groupBox4.Location = new System.Drawing.Point(332, 506);
+            this.groupBox4.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(509, 111);
+            this.groupBox4.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox4.Size = new System.Drawing.Size(679, 137);
             this.groupBox4.TabIndex = 39;
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "groupBox4";
@@ -359,14 +386,15 @@
             // nudAlerta
             // 
             this.nudAlerta.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Bold);
-            this.nudAlerta.Location = new System.Drawing.Point(450, 72);
+            this.nudAlerta.Location = new System.Drawing.Point(600, 89);
+            this.nudAlerta.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.nudAlerta.Maximum = new decimal(new int[] {
             5,
             0,
             0,
             0});
             this.nudAlerta.Name = "nudAlerta";
-            this.nudAlerta.Size = new System.Drawing.Size(38, 31);
+            this.nudAlerta.Size = new System.Drawing.Size(51, 37);
             this.nudAlerta.TabIndex = 43;
             this.nudAlerta.Value = new decimal(new int[] {
             3,
@@ -377,19 +405,20 @@
             // pictureBox2
             // 
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-            this.pictureBox2.Location = new System.Drawing.Point(325, 19);
+            this.pictureBox2.Location = new System.Drawing.Point(433, 23);
+            this.pictureBox2.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(165, 84);
+            this.pictureBox2.Size = new System.Drawing.Size(220, 103);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox2.TabIndex = 21;
             this.pictureBox2.TabStop = false;
             // 
             // Menu
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(15)))), ((int)(((byte)(15)))), ((int)(((byte)(15)))));
-            this.ClientSize = new System.Drawing.Size(779, 575);
+            this.ClientSize = new System.Drawing.Size(1039, 708);
             this.Controls.Add(this.btnMostrar);
             this.Controls.Add(this.btnMinimizar);
             this.Controls.Add(this.btnCerrar);
@@ -400,6 +429,7 @@
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.groupBox2);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Menu";
             this.Opacity = 0.9D;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

@@ -49,17 +49,19 @@
             this.panel1.Controls.Add(this.btnMinimizar);
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
+            this.panel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1123, 68);
+            this.panel1.Size = new System.Drawing.Size(1497, 84);
             this.panel1.TabIndex = 18;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft YaHei UI", 50.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(4, -4);
+            this.label1.Location = new System.Drawing.Point(5, -5);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(743, 90);
+            this.label1.Size = new System.Drawing.Size(932, 112);
             this.label1.TabIndex = 1;
             this.label1.Text = "ALERTA DE CALIDAD";
             // 
@@ -67,9 +69,10 @@
             // 
             this.btnCerrar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnCerrar.Image = ((System.Drawing.Image)(resources.GetObject("btnCerrar.Image")));
-            this.btnCerrar.Location = new System.Drawing.Point(1099, 3);
+            this.btnCerrar.Location = new System.Drawing.Point(1465, 4);
+            this.btnCerrar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnCerrar.Name = "btnCerrar";
-            this.btnCerrar.Size = new System.Drawing.Size(15, 15);
+            this.btnCerrar.Size = new System.Drawing.Size(20, 18);
             this.btnCerrar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.btnCerrar.TabIndex = 2;
             this.btnCerrar.TabStop = false;
@@ -79,9 +82,10 @@
             // 
             this.btnMinimizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.btnMinimizar.Image = ((System.Drawing.Image)(resources.GetObject("btnMinimizar.Image")));
-            this.btnMinimizar.Location = new System.Drawing.Point(1078, 3);
+            this.btnMinimizar.Location = new System.Drawing.Point(1437, 4);
+            this.btnMinimizar.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnMinimizar.Name = "btnMinimizar";
-            this.btnMinimizar.Size = new System.Drawing.Size(15, 15);
+            this.btnMinimizar.Size = new System.Drawing.Size(20, 18);
             this.btnMinimizar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.btnMinimizar.TabIndex = 14;
             this.btnMinimizar.TabStop = false;
@@ -93,12 +97,14 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pctAlerta.Image = global::Marquesina.Properties.Resources.cargando;
-            this.pctAlerta.Location = new System.Drawing.Point(0, 74);
+            this.pctAlerta.Location = new System.Drawing.Point(0, 91);
+            this.pctAlerta.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.pctAlerta.Name = "pctAlerta";
-            this.pctAlerta.Size = new System.Drawing.Size(1123, 784);
+            this.pctAlerta.Size = new System.Drawing.Size(1497, 965);
             this.pctAlerta.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pctAlerta.TabIndex = 19;
             this.pctAlerta.TabStop = false;
+            this.pctAlerta.Click += new System.EventHandler(this.pctAlerta_Click);
             // 
             // timer2
             // 
@@ -107,12 +113,13 @@
             // 
             // Alerta
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1123, 859);
+            this.ClientSize = new System.Drawing.Size(1497, 1057);
             this.Controls.Add(this.pctAlerta);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.Name = "Alerta";
             this.Text = "Alerta";
             this.Load += new System.EventHandler(this.Alerta_Load);

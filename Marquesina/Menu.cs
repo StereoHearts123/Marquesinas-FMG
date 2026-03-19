@@ -119,5 +119,10 @@ namespace Marquesina
             string display = "Número de monitores detectados: " + Screen.AllScreens.Length.ToString();
             MessageBox.Show(display.ToString(), "IMPORTANTE", MessageBoxButtons.OK, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button1);
         }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
     }
 }

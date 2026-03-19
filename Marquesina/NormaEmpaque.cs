@@ -20,165 +20,244 @@ namespace Marquesina
 {
     public partial class NormaEmpaque : Form
     {
-        public NormaEmpaque(String Recurso, String Num_Parte, int ID_Subresource)
+        private string Recurso, Side, Num_Parte;
+        private int ID_Subresource;
+        private string currentPartNumber;
+        private System.Windows.Forms.Timer refreshTimer;
+        private readonly object imageLock = new object();
+
+        public NormaEmpaque(string Recurso, string Num_Parte, int ID_Subresource)
         {
             InitializeComponent();
             this.Recurso = Recurso;
             this.ID_Subresource = ID_Subresource;
             this.Num_Parte = Num_Parte;
+            this.Side = ""; // IMPORTANTE: Asignar el valor correcto de Side según tu lógica de negocio
+
+            // Configurar Timer para 10 minutos (600,000 milisegundos)
+            refreshTimer = new System.Windows.Forms.Timer();
+            refreshTimer.Interval = 5; // 10 minutos
+            refreshTimer.Tick += timer1_Tick;
         }
-        String Recurso, Side, Num_Parte, IdNum; int ID_Subresource;
-        private void NormaEmpaque_Load(object sender, EventArgs e)
+
+        private async void NormaEmpaque_Load(object sender, EventArgs e)
         {
-            //ABRIMOS CONEXIÓN A LA BD 
-            String Direccion = "";
-            /*-------------------BUSCAR INFORMACION EN MASTERWEB----------------------------*/
-                //BUSCAR EL NUMERO DE PARTE ACTUAL CORRIENDO EN MARS
-                try
-                {
-                    //**********************OBTENER NUMERO DE PARTE*********************
-                    NumParte num = NumParteDAL.ObtenerPartNumer(Recurso, Side, ID_Subresource);
-                    if (num.PartNumber == null)
-                    {
-                        IdNum = "0";
-                    }
-                    else
-                    {
-                        IdNum = num.PartNumber;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.ToString());
-                }
-                //+++++++++++++++++++++++BUSCAMOS EL DOCUMENTO CORRESPONDIENTE +++++++++++++++
-                Documento doc = DocumentoDAL.ObtenerDocumento(Recurso, "HOJA-TRABAJO", IdNum);
-                try
-                {
-                    if (doc == null)
-                    {
-                        Direccion = "NHI";
-                    }
-                    else
-                    {
-                        Direccion = doc.Direccion;
-                    }
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine(ex.ToString());
-                }
-                if (Direccion != "NHI" || Direccion != "")
-                {
-                    //DECLARACION DE VARIABLES 
-                    string FileName = "HT-ING-" + Recurso;
-                    String PdfFolderPath = @"C:\Temp\" + FileName + ".pdf";
-                    try
-                    {
-                        //DESCARGAR INFORMACION DE MASTERWEB PARA MANIPULACION
-                        ConvertirPDF(Direccion, FileName);
-                        //CONVERTIR INFORMACION EN IMAGEN MANIPULACION DE DATOS 
-                        Pdf2ImageConversion(FileName, PdfFolderPath);
-                        //MOSTRAR LA INFORMACIÓN
-                        pctNorma.Image = System.Drawing.Image.FromFile(@"C:\Temp\" + FileName + ".jpeg");
-                    }
-                    catch
-                    {
-                        //MOSTRAR LA INFORMACIÓN
-                        pctNorma.Image = Properties.Resources.contenido_no_disponible;
-                    }
-                    finally
-                    {
-                        //INICIAMOS EL TIMER PARA VALIDAR CAMBIO DE MODELO Y REPETIR CICLO 
-                        timer1.Enabled = true;
-                        timer1.Start();
-                    }
-                }
-                else
-                {
-                    //EN CASO DE NO EXISTA INFORMACION EN MASTERWEB
-                    pctNorma.Image = Properties.Resources.nohayinformacion;
-                }
+            await LoadDocumentAsync();
+            refreshTimer.Start();
         }
-        private void timer1_Tick(object sender, EventArgs e)
+
+        private async void timer1_Tick(object sender, EventArgs e)
         {
-            //VERIFICA SI SE REALIZO UN CAMBIO DE WELD
-            string Numero = "";
-            //BUSCAR EL NUMERO DE PARTE ACTUAL CORRIENDO EN MARS
             try
             {
-                //**********************OBTENER NUMERO DE PARTE*********************
-                NumParte num = NumParteDAL.ObtenerPartNumer(Recurso, Side, ID_Subresource);
-                if (num.PartNumber == null)
+                string newPartNumber = await GetCurrentPartNumberAsync();
+
+                if (string.IsNullOrEmpty(newPartNumber) || newPartNumber == "0")
+                    return;
+
+                // Convertir a entero para comparar correctamente (elimina ceros a la izquierda)
+                if (int.TryParse(newPartNumber, out int nuevo) &&
+                    int.TryParse(currentPartNumber ?? "0", out int anterior))
                 {
-                    Numero = "0";
-                }
-                else
-                {
-                    Numero = num.PartNumber;
+                    if (nuevo != anterior)
+                    {
+                        Console.WriteLine($"Cambio detectado: {currentPartNumber} -> {newPartNumber}");
+                        await LoadDocumentAsync();
+                    }
                 }
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.ToString());
+                Console.WriteLine($"Error en timer: {ex.Message}");
             }
-            if (Numero != IdNum && Numero != "0")
+        }
+
+        private async Task<string> GetCurrentPartNumberAsync()
+        {
+            return await Task.Run(() =>
             {
-                //LIMPIAMOS PICTURE BOX 
-                pctNorma.Image.Dispose();
-                pctNorma.Image = null;
-                pctNorma.Image = Properties.Resources.cargando;
-                String Direccion;
-                Documento doc = DocumentoDAL.ObtenerDocumento(Recurso, "HOJA-TRABAJO", IdNum);
-                if (doc == null)
+                try
                 {
-                    Direccion = "NHI";
+                    NumParte num = NumParteDAL.ObtenerPartNumer(Recurso, "", ID_Subresource);
+
+                    if (num?.PartNumber == null)
+                        return "0";
+
+                    // Limpiar el número (eliminar espacios y ceros a la izquierda)
+                    string partNumber = num.PartNumber.Trim();
+
+                    // Si es numérico, regresarlo como entero (sin ceros)
+                    if (int.TryParse(partNumber, out int numericValue))
+                        return numericValue.ToString();
+
+                    return partNumber;
                 }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error obteniendo número: {ex.Message}");
+                    return "0";
+                }
+            });
+        }
+
+        private async Task LoadDocumentAsync()
+        {
+            try
+            {
+                SafeSetImage(Properties.Resources.cargando);
+
+                string rawPartNumber = await GetCurrentPartNumberAsync();
+
+                // Guardar número limpio (sin ceros a la izquierda)
+                if (int.TryParse(rawPartNumber, out int numericValue))
+                    currentPartNumber = numericValue.ToString();
                 else
+                    currentPartNumber = rawPartNumber;
+
+                Console.WriteLine($"Número de parte actual cargado: {currentPartNumber}");
+
+                if (currentPartNumber == "0" || string.IsNullOrEmpty(currentPartNumber))
                 {
-                    Direccion = doc.Direccion;
+                    SafeSetImage(Properties.Resources.nohayinformacion);
+                    return;
                 }
-                IdNum = Numero;
-                if (Direccion != "NHI")
+
+                Documento doc = await Task.Run(() =>
+                    DocumentoDAL.ObtenerDocumento(Recurso, "HOJA-TRABAJO", currentPartNumber));
+
+                if (doc == null || string.IsNullOrEmpty(doc.Direccion))
                 {
-                    //DECLARACION DE VARIABLES 
-                    string FileName = "HT-ING-" + Recurso;
-                    string PdfFolderPath = @"C:\Temp\" + FileName + ".pdf";
-                    try
-                    {
-                        //DESCARGAR INFORMACION DE MASTERWEB PARA MANIPULACION
-                        ConvertirPDF(Direccion, FileName);
-                        //CONVERTIR INFORMACION EN IMAGEN MANIPULACION DE DATOS 
-                        Pdf2ImageConversion(FileName, PdfFolderPath);
-                        //LIMPIAMOS PICTURE BOX 
-                        pctNorma.Image.Dispose();
-                        pctNorma.Image = null;
-                        //MOSTRAR LA INFORMACIÓN
-                        pctNorma.Image = System.Drawing.Image.FromFile(@"C:\Temp\" + FileName + ".jpeg");
-                    }
-                    catch
-                    {
-                        //LIMPIAMOS PICTURE BOX 
-                        pctNorma.Image.Dispose();
-                        pctNorma.Image = null;
-                        //MOSTRAR LA INFORMACIÓN
-                        pctNorma.Image = Properties.Resources.contenido_no_disponible;
-                    }
+                    Console.WriteLine("No se encontró documento en Masterweb");
+                    SafeSetImage(Properties.Resources.nohayinformacion);
+                    return;
                 }
-                else
+
+                Console.WriteLine($"Documento encontrado: {doc.Direccion}");
+                await LoadAndDisplayPdfAsync(doc.Direccion);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error cargando documento: {ex.Message}");
+                SafeSetImage(Properties.Resources.contenido_no_disponible);
+            }
+        }
+
+        private async Task LoadAndDisplayPdfAsync(string pdfUrl)
+        {
+            await Task.Run(() =>
+            {
+                try
                 {
-                    //EN CASO DE INFORMACION VACIA MOSTRAR
-                    pctNorma.Image = Properties.Resources.nohayinformacion;
+                    string fileName = GetFileNameForForm(); // Método específico de cada formulario
+                    string pdfPath = Path.Combine(@"C:\Temp\", fileName + ".pdf");
+                    string imagePath = Path.Combine(@"C:\Temp\", fileName + ".jpeg");
+
+                    Directory.CreateDirectory(@"C:\Temp\");
+
+                    // Eliminar archivos temporales anteriores
+                    if (File.Exists(pdfPath))
+                        File.Delete(pdfPath);
+                    if (File.Exists(imagePath))
+                        File.Delete(imagePath);
+
+                    ConvertirPDF(pdfUrl, fileName);
+
+                    if (!File.Exists(pdfPath))
+                    {
+                        throw new Exception("No se pudo crear el archivo PDF");
+                    }
+
+                    Pdf2ImageConversion(fileName, pdfPath);
+
+                    if (!File.Exists(imagePath))
+                    {
+                        throw new Exception("No se pudo crear la imagen");
+                    }
+
+                    this.Invoke(new Action(() =>
+                    {
+                        try
+                        {
+                            using (var img = System.Drawing.Image.FromFile(imagePath))
+                            {
+                                SafeSetImage(new Bitmap(img));
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine($"Error al cargar imagen: {ex.Message}");
+                            SafeSetImage(Properties.Resources.contenido_no_disponible);
+                        }
+                    }));
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error en LoadAndDisplayPdfAsync: {ex.Message}");
+                    this.Invoke(new Action(() =>
+                    {
+                        SafeSetImage(Properties.Resources.contenido_no_disponible);
+                    }));
+                }
+            });
+        }
+
+        // Método helper para obtener el nombre del archivo según el formulario
+        private string GetFileNameForForm()
+        {
+            if (this is NormaEmpaque)
+                return "HT-ING-" + Recurso;
+            if (this is InstOperacion)
+                return "II-CAL-" + Recurso;
+            if (this is Defecto)
+                return "HP-ING-" + Recurso;
+            if (this is Alerta)
+                return "IAC-" + Recurso;
+
+            return "Documento-" + Recurso;
+        }
+
+        private void SafeSetImage(System.Drawing.Image newImage)
+        {
+            if (pctNorma.InvokeRequired)
+            {
+                pctNorma.Invoke(new Action<System.Drawing.Image>(SafeSetImage), newImage);
+                return;
+            }
+
+            lock (imageLock)
+            {
+                try
+                {
+                    // Dispose de la imagen anterior
+                    if (pctNorma.Image != null)
+                    {
+                        var oldImage = pctNorma.Image;
+                        pctNorma.Image = null;
+                        oldImage.Dispose();
+                    }
+
+                    // Asignar nueva imagen
+                    pctNorma.Image = newImage;
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Error en SafeSetImage: {ex.Message}");
+                    if (newImage != null && newImage != Properties.Resources.cargando)
+                        newImage.Dispose();
+
+                    pctNorma.Image = Properties.Resources.contenido_no_disponible;
                 }
             }
         }
+
         //METODO PARA CONVERTIR PDF A IMAGEN
         private void Pdf2ImageConversion(string FileName, string PdfFolderPath)
         {
             try
             {
-                String FileNameWithoutExtension = System.IO.Path.GetFileNameWithoutExtension(FileName);
-                String ImgFolderPath = @"C:\Temp\" + FileNameWithoutExtension + ".jpeg";
+                string FileNameWithoutExtension = Path.GetFileNameWithoutExtension(FileName);
+                string ImgFolderPath = Path.Combine(@"C:\Temp\", FileNameWithoutExtension + ".jpeg");
+
                 GhostscriptPngDevice img = new GhostscriptPngDevice(GhostscriptPngDeviceType.Png16m);
                 img.GraphicsAlphaBits = GhostscriptImageDeviceAlphaBits.V_4;
                 img.TextAlphaBits = GhostscriptImageDeviceAlphaBits.V_4;
@@ -190,15 +269,15 @@ namespace Marquesina
                 img.OutputPath = ImgFolderPath;
                 img.Process();
             }
-            catch
+            catch (Exception ex)
             {
-                String FileNameWithoutExtension = System.IO.Path.GetFileNameWithoutExtension(FileName);
-                String ImgFolderPath = @"C:\Temp\" + FileNameWithoutExtension + ".jpg";
-                //PAUSA PARA VOLVER A EJECUTAR EL GHOSTSCRIPT
-                var info = new System.IO.FileInfo(ImgFolderPath);
-                if (info.Exists.Equals(false))
+                Console.WriteLine($"Error en Pdf2ImageConversion (primer intento): {ex.Message}");
+
+                try
                 {
-                    //System.IO.File.Delete(ImgFolderPath);
+                    string FileNameWithoutExtension = Path.GetFileNameWithoutExtension(FileName);
+                    string ImgFolderPath = Path.Combine(@"C:\Temp\", FileNameWithoutExtension + ".jpg");
+
                     GhostscriptPngDevice dev = new GhostscriptPngDevice(GhostscriptPngDeviceType.Png16m);
                     dev.GraphicsAlphaBits = GhostscriptImageDeviceAlphaBits.V_4;
                     dev.TextAlphaBits = GhostscriptImageDeviceAlphaBits.V_4;
@@ -207,72 +286,102 @@ namespace Marquesina
                     dev.Pdf.FirstPage = 1;
                     dev.Pdf.LastPage = 1;
                     dev.CustomSwitches.Add("-sDEVICE=display");
-                    dev.CustomSwitches.Add("-sPAPERSIZE"); // custom parameter
+                    dev.CustomSwitches.Add("-sPAPERSIZE=a4");
                     dev.OutputPath = ImgFolderPath;
                     dev.Process();
                 }
+                catch (Exception ex2)
+                {
+                    Console.WriteLine($"Error en Pdf2ImageConversion (segundo intento): {ex2.Message}");
+                    throw;
+                }
             }
         }
+
         //METODO PARA CONVERTIR PDF
         private void ConvertirPDF(string InputPath, string FileName)
         {
             try
             {
-                String FileNameWithoutExtension = System.IO.Path.GetFileNameWithoutExtension(FileName);
-                String OutPath = @"C:\Temp\" + FileNameWithoutExtension + ".pdf";
-                //Objeto para leer el pdf original
-                PdfReader oReader = new PdfReader(InputPath);
-                //Objeto que tiene el tamaño de nuestro documento
-                iTextSharp.text.Rectangle oSize = oReader.GetPageSizeWithRotation(1);
-                int rotation = oReader.GetPageRotation(1);
-                oSize.Rotation = 0;
-                Document oDocument = new Document(oSize);
-                // Creamos el objeto en el cual haremos la inserción
-                FileStream oFS = new FileStream(OutPath, FileMode.Create, FileAccess.Write);
-                PdfWriter oWriter = PdfWriter.GetInstance(oDocument, oFS);
-                oDocument.Open();
-                //El contenido del pdf, aqui se hace la escritura del contenido
-                PdfContentByte oPDF = oWriter.DirectContent;
+                string FileNameWithoutExtension = Path.GetFileNameWithoutExtension(FileName);
+                string OutPath = Path.Combine(@"C:\Temp\", FileNameWithoutExtension + ".pdf");
 
-                PdfReader.unethicalreading = true;
-                //crea una nueva pagina y agrega el pdf original
-                //oReader.ro
-                iTextSharp.text.Rectangle psize = oReader.GetPageSizeWithRotation(1);
-                PdfImportedPage page = oWriter.GetImportedPage(oReader, 1);
-                if (rotation == 0)
+                // Objeto para leer el pdf original
+                PdfReader oReader = new PdfReader(InputPath);
+
+                try
                 {
-                    oPDF.AddTemplate(page, 1f, 0, 0, 1f, 0, 0);
+                    // Objeto que tiene el tamaño de nuestro documento
+                    iTextSharp.text.Rectangle oSize = oReader.GetPageSizeWithRotation(1);
+                    int rotation = oReader.GetPageRotation(1);
+                    oSize.Rotation = 0;
+
+                    Document oDocument = new Document(oSize);
+
+                    // Creamos el objeto en el cual haremos la inserción
+                    FileStream oFS = new FileStream(OutPath, FileMode.Create, FileAccess.Write);
+                    PdfWriter oWriter = PdfWriter.GetInstance(oDocument, oFS);
+
+                    oDocument.Open();
+
+                    // El contenido del pdf, aqui se hace la escritura del contenido
+                    PdfContentByte oPDF = oWriter.DirectContent;
+                    PdfReader.unethicalreading = true;
+
+                    // crea una nueva pagina y agrega el pdf original
+                    iTextSharp.text.Rectangle psize = oReader.GetPageSizeWithRotation(1);
+                    PdfImportedPage page = oWriter.GetImportedPage(oReader, 1);
+
+                    if (rotation == 0)
+                    {
+                        oPDF.AddTemplate(page, 1f, 0, 0, 1f, 0, 0);
+                    }
+                    else if (rotation == 90)
+                    {
+                        oPDF.AddTemplate(page, 0, -1f, 1f, 0, 0, psize.Height);
+                    }
+                    else if (rotation == 180)
+                    {
+                        oPDF.AddTemplate(page, -1f, 0, 0, -1f, psize.Width, psize.Height);
+                    }
+                    else if (rotation == 270)
+                    {
+                        oPDF.AddTemplate(page, 0, 1.0F, -1.0F, 0, psize.Width, 0);
+                    }
+
+                    // Cerramos los objetos utilizados
+                    oDocument.Close();
+                    oFS.Close();
+                    oWriter.Close();
                 }
-                else if (rotation == 90)
+                finally
                 {
-                    oPDF.AddTemplate(page, 0, -1f, 1f, 0, 0, psize.Height);
+                    oReader.Close();
                 }
-                else if (rotation == 180)
-                {
-                    oPDF.AddTemplate(page, -1f, 0, 0, -1f, psize.Width, psize.Height);
-                }
-                else if (rotation == 270)
-                {
-                    oPDF.AddTemplate(page, 0, 1.0F, -1.0F, 0, psize.Width, 0);
-                }
-                // Cerramos los objetos utilizados
-                oDocument.Close();
-                oFS.Close();
-                oWriter.Close();
-                oReader.Close();
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                MessageBox.Show("Revisa la instrucción de operacion en Masterweb, verifica que el documento no se encuentre en -> OBSOLETOS", "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Console.WriteLine($"Error en ConvertirPDF: {ex.Message}");
+                MessageBox.Show("Revisa la instrucción de operacion en Masterweb, verifica que el documento no se encuentre en -> OBSOLETOS",
+                    "Aviso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                throw;
             }
         }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+        }
+
         private void btnMinimizar_Click(object sender, EventArgs e)
         {
             this.WindowState = FormWindowState.Minimized;
         }
+
         private void btnCerrar_Click(object sender, EventArgs e)
         {
             this.Close();
         }
+
+        
     }
 }
